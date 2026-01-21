@@ -5,14 +5,23 @@ Shadow Pokémon are Pokémon whose hearts have been "locked," a process often in
 ### Features of Shadow Pokémon
 
 #### 1. Visual Aura and Effects
+
+![alt](https://cdn.modrinth.com/data/A8Qdw4kv/images/05af181ce66016b4fbe9275bee2f9801ded8f338_350.webp)
+
 Shadow Pokémon emit a distinct dark aura. This aura is purely visual and serves as the primary way to identify a Shadow Pokémon in the wild or in battle.
 
 #### 2. Shadow Moves
+
+![alt](https://cdn.modrinth.com/data/A8Qdw4kv/images/4423af4b5a675e3de5cdee3aebb869a9e6e3f3c6_350.webp)
+
 Shadow Pokémon come with specialized Shadow Moves (e.g., `Shadow Rush`, `Shadow Blast`, `Shadow Bolt`).
 *   **Unlocked Strength:** Shadow moves are super-effective against all non-Shadow Pokémon (if enabled in config).
 *   **Move Slots:** When a wild Shadow Pokémon spawns, it typically replaces its first few move slots with Shadow Moves (usually starting with `Shadow Rush`).
 
 #### 3. The Heart Gauge
+
+![alt](https://cdn.modrinth.com/data/A8Qdw4kv/images/517e192768fe0235297ed1fb4c93952390377758_350.webp)
+
 Every Shadow Pokémon has a **Heart Gauge** consisting of 5 bars (divided into a meter). As the Pokémon interacts with its trainer, this gauge slowly opens.
 *   **Hyper Mode & Reverse Mode:** As the heart opens, Pokémon may enter **Hyper Mode** or **Reverse Mode**, volatile states that affect their behavior in battle.
 *   **Hidden Information:** While the Heart Gauge is high (more than 2 bars remaining), several pieces of information are hidden from the trainer:
