@@ -10,7 +10,8 @@ This page provides an overview of the various items and blocks introduced by the
 The **Purification Chamber** is a high-tech block used for opening the hearts of Shadow Pokémon on a large scale. 
 *   **Function:** Houses up to 9 "sets" of Pokémon. Each set consists of a central Shadow Pokémon and up to 4 "supporting" Pokémon arranged in a ring. The chamber uses type-matching and "Flow" mechanics to reduce the Heart Gauge of the Shadow Pokémon over time based on player steps.
 *   **Obtaining:** Crafted at a Crafting Table.
-*   **Recipe:** 1 Cobblemon PC, 3 Shadow Shards, 2 Diamonds, 2 Redstone Blocks, and 1 Obsidian.
+
+![alt](https://cdn.modrinth.com/data/A8Qdw4kv/images/3a3eedefe1c86be96e3cdfa7711d1e9c03f77d29.png)
 
 #### 2. Relic Stone
 The **Relic Stone** is an ancient, mystical structure used for the final stage of purification.
@@ -33,8 +34,8 @@ Essential devices for "rescuing" Shadow Pokémon from other trainers.
 *   **Prototype Snag Machine:** The basic model. Has a capacity of **50 energy** and costs **10 energy** per snag attempt.
 *   **Advanced Snag Machine:** An upgraded model. Has a capacity of **100 energy** and costs only **5 energy** per attempt.
 *   **Function:** Must be equipped (Hand slot) to enable the "Snag" button in trainer battles.
-*   **Crafting (Prototype):** 1 Shadow Shard, 1 Copper Ingot, 1 Hopper, 2 Redstone, and 4 Iron Ingots.
-*   **Crafting (Advanced):** 1 Prototype Snag Machine, 1 Purified Gem, 1 Obsidian, 2 Redstone Blocks, and 4 Diamonds.
+
+![alt](https://cdn.modrinth.com/data/A8Qdw4kv/images/8077ed453e0ea5b10784c0404d775c1ae6f2f632.png)  ![alt](https://cdn.modrinth.com/data/A8Qdw4kv/images/6566e95e98dd48213bb721e706531b4b919e9881.png)
 
 #### 5. Aura Reader
 A handheld or wearable device used to detect the invisible "Shadow Aura."
