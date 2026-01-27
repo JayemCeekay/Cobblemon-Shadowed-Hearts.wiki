@@ -44,7 +44,6 @@ While in Hyper Mode, a Pokémon becomes highly unpredictable and may disobey its
 #### 2. Effects in Battle
 Reverse Mode is characterized by lethargy and physical strain rather than the aggression of Hyper Mode:
 *   **Residual Damage:** At the end of every turn, the Pokémon takes damage (1/16th of its max HP) as the "reverse flow" within its heart takes a toll on its body.
-*   **Shadow Move Exemption:** Like Hyper Mode, Shadow Moves are usually performed without the disobedience check, though the end-of-turn damage still applies.
 
 #### 3. Ending Reverse Mode
 *   **The "Call" Command:** Using the **Call** command will successfully end Reverse Mode and clear the volatile state.
