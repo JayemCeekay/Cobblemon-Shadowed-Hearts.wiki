@@ -43,7 +43,7 @@ Once armed, select any Poké Ball from your hotbar and throw it at the target Sh
 ### Restrictions and Limitations
 
 *   **Trainer Battles Only:** You cannot use the Snag Machine in PvP battles against other players.
-*   **Shadow Only:** Only Shadow Pokémon (injected via the [NPC Shadow Injection](NPC-Shadow-Injection) system) can be snagged. Normal Pokémon owned by NPCs remain uncatchable.
+*   **Shadow Only:** Only Shadow Pokémon (injected via the [NPC Shadow Pokémon Injection](NPC-Shadow-Pokémon-Injection) system) can be snagged. Normal Pokémon owned by NPCs remain uncatchable.
 *   **Energy Gate:** If your Snag Machine is out of energy, the Snag Button will not be available.
 *   **Cooldown:** There is a short internal cooldown (default: 1 second/20 ticks) between toggling the armed state to prevent accidental double-spending of energy.
 
