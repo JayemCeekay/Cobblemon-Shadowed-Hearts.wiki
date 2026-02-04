@@ -26,7 +26,7 @@ The config is divided into three primary sections under `[modIntegrations.rctmod
 *   **`typePresets`**: Maps a trainer type to a specific [Injection Preset](NPC-Shadow-Injection#presets) using the format `type=presetId`.
     *   *Example:* `["team_rocket=shadowedhearts/team_rocket"]`
 *   **`trainers`**: Targets specific trainer identifiers for precise control. Entries follow the format: `"trainer_id;preset_id;additional_tags"`.
-    *   *Example:* `["team_rocket_grunt_0160;shadowedhearts/rocket_grunt;shadowedhearts:shadow_n2"]`
+    *   *Example:* `["team_rocket_grunt_0160;shadowedhearts/rocket_grunt;sh_shadow_n2"]`
 *   **`trainerBlacklist`**: A list of trainer types that should *never* receive Shadow Pokémon, even if they match other criteria.
 
 ---
