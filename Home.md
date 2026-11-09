@@ -1,1 +1,1 @@
-Welcome to the shadowedhearts wiki!
+Welcome to the Cobblemon: Shadowed Hearts wiki!
