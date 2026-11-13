@@ -1,48 +1,37 @@
-### The Purification Process
+When your Shadow Pokémon’s [Heart Gauge](https://github.com/JayemCeekay/Cobblemon-Shadowed-Hearts/wiki/Shadow-Pok%C3%A9mon) reaches **zero**, you can open its heart at a **Relic Stone** or in a **Purification Chamber**. Both routes are available by default. The Stone can purify several ready Pokémon at once. The Chamber can help open a heart that’s still closed.
 
-Purification is the only way to the restrictions of a Shadow Pokémon and restore a Pokémon to its normal state.
+## Relic Stone
 
-#### 1. Opening the Heart
+Look for a ![Relic Stone](https://raw.githubusercontent.com/wiki/JayemCeekay/Cobblemon-Shadowed-Hearts/images/items/relic-stone.png) **Relic Stone** inside a Relic Shrine in a forest biome. You can also craft one at home. Leave a space three blocks wide, deep, and tall for placement.
 
-![alt](https://cdn.modrinth.com/data/A8Qdw4kv/images/517e192768fe0235297ed1fb4c93952390377758_350.webp)
+![Screenshot placeholder: a Relic Shrine seen from the forest approach.](https://raw.githubusercontent.com/wiki/JayemCeekay/Cobblemon-Shadowed-Hearts/images/screenshots/relic-shrine-exterior.png)
 
-The Heart Gauge can be reduced through several activities:
-*   **Walking:** Having the Pokémon in your party while moving (Party Steps).
-*   **Battling:** Sending the Pokémon out in battle.
-*   **The "Call" Command:** Using the "Call" action in battle (especially effective for snapped Pokémon).
-*   **Scents:** Using specialized scent items (like Joy Scent) on the Pokémon.
-*   **Purification Chamber:** Placing the Pokémon in a Purification Chamber.
+1. Finish any battle or trade, then send out your ready Shadow Pokémon within about **five blocks** of the Stone.
+2. Use the Stone **with an empty hand**. One ceremony purifies all your eligible Pokémon in reach. After a successful ceremony, the default wait is **five minutes** before you can use a Stone again.
 
-#### 2. The Purification Chamber (PC)
+## Purification Chamber
 
-![alt](https://cdn.modrinth.com/data/A8Qdw4kv/images/8f923b77d069e4e63230e8e73e4090bcc1624213_350.webp)  ![alt](https://cdn.modrinth.com/data/A8Qdw4kv/images/1f1c2b4032bc0b9bfe11f33c0f75caf45395fd6a_350.webp)
+A ![Purification Chamber](https://raw.githubusercontent.com/wiki/JayemCeekay/Cobblemon-Shadowed-Hearts/images/items/purification-pc.png) **Purification Chamber** is two blocks tall. Any Chamber opens your **nine personal sets**, each with room for one Shadow Pokémon and up to four supports.
 
-The **Purification Chamber** is a specialized block that allows trainers to open the hearts of multiple Pokémon simultaneously using complex type-matching mechanics.
+1. Put the Pokémon you want to use in a **PC box**. Open the Chamber, choose a set, select its top slot, and choose **Add** to pick your Shadow Pokémon.
+2. Add **one to four non-Shadow Pokémon** to the ring. One support is enough to start.
+3. Close the Chamber and go exploring. By default, every **161 blocks of horizontal travel** lowers the gauge in each set that has a Shadow Pokémon and at least one support.
+4. At zero, open that set and select **Purify**. To retrieve your Pokémon, select it, choose **Remove**, and pick an empty PC box slot. Under the **Colosseum** preset, use the Relic Stone for purification.
 
-*   **Automated Heart Opening:** Pokémon placed inside the chamber will have their Heart Gauges slowly reduced over time (based on player movement/steps).
-*   **Flow and Tempo:** The efficiency of the purification process is determined by **Flow** and **Tempo**.
-    *   **Tempo:** Represented by the speed at which the Pokémon in the chamber rotate. Higher tempo means faster heart opening.
-    *   **Flow:** Determined by the type matchups between the Pokémon placed in the "ring" around the central Shadow Pokémon. Placing Pokémon so that they are super-effective against the next Pokémon in a clockwise direction maximizes Flow.
-    *   **Perfect Sets:** A "Perfect Set" is achieved when four Pokémon are in the ring, none share types, and every Pokémon is super-effective against the one to its right. Maximizing the number of Perfect Sets across all your chambers provides significant purification bonuses.
-*   **UI Access:** Interacting with a Purification Chamber block opens a dedicated interface where you can manage the Pokémon currently undergoing purification and see visual indicators of your Flow and Tempo.
-*   **Persistence:** The chamber securely stores your Pokémon and continues the process even when you are not actively interacting with the block.
-*   **More Info:** For a detailed breakdown of the mathematical mechanics behind the chamber, visit the [Bulbapedia Purify Chamber page](https://bulbapedia.bulbagarden.net/wiki/Purify_Chamber).
+![Screenshot placeholder: a Chamber set with its center Pokémon, support ring, Tempo, and Flow.](https://raw.githubusercontent.com/wiki/JayemCeekay/Cobblemon-Shadowed-Hearts/images/screenshots/purification-chamber-ring.png)
 
-#### 3. The Relic Stone
+**Speed up a set.** Arrange supports so each has a strong type matchup against the next one clockwise, including the last back to the first. For example, put Water before Fire. The Chamber also counts Normal into Normal as super effective. The center Pokémon’s matchup against the first occupied support matters too. Compare the **Tempo** and **Flow** bars as you rearrange the ring. Four supports with no shared types and four super-effective links make a **perfect set**. Having two or more perfect sets speeds up each of those sets.
 
-![alt](https://cdn.modrinth.com/data/A8Qdw4kv/images/3f6bfbc1020b208e7b30b47822893ce0354414d7_350.webp)
+| Craft a Relic Stone | Craft a Purification Chamber |
+| --- | --- |
+| ![Relic Stone recipe: stone bricks down both sides; amethyst shard, gold ingot, amethyst shard down the center.](https://raw.githubusercontent.com/wiki/JayemCeekay/Cobblemon-Shadowed-Hearts/images/recipes/relic-stone.png) | ![Purification Chamber recipe: diamond, Shadow Shard, diamond; Shadow Shard, Cobblemon PC, Shadow Shard; redstone block, obsidian, redstone block.](https://raw.githubusercontent.com/wiki/JayemCeekay/Cobblemon-Shadowed-Hearts/images/recipes/purification-pc.png) |
 
-Once a Pokémon's Heart Gauge reaches **0%**, it is ready for final purification. You must take it to a **Relic Stone** (ancient structures found in the world).
-*   **Final Purification:** Interacting with the Relic Stone while the ready Pokémon is nearby will fully purify it.
-*   **Rewards of Purification:** Upon purification, the Pokémon loses its Shadow moves (replaced by its original moves), all buffered Experience and EVs are immediately applied, and all restrictions (evolving, trading, nicknaming) are lifted.
-*   **Purified Gems:** You can use the Relic Stone to craft **Purified Gems** by providing **8 Shadow Shards**.
+## After the ceremony
 
----
+Your Pokémon earns the **National Ribbon**. Its Shadow status and any Hyper or Reverse Mode episode end. Under default rules, it receives its stored EXP and EVs within training limits, and you can evolve, trade, or nickname it as usual.
 
-### Immunization with Purified Gems
+Shadow moves normally disappear. A server’s custom learnset can let a Pokémon keep particular Shadow moves. Ordinary active moves stay in place; to fill an open slot, the game tries an eligible level-up move, then an eligible benched move. If neither is available, the slot stays empty. If GO move rules apply now or applied when the Pokémon became Shadow, it loses **Frustration** and gets **Return** in the first slot.
 
-**Purified Gems** are not only used for crafting but also serve as a powerful tool for protecting your Pokémon from corruption.
+## Protecting a Pokémon with a Purified Gem
 
-*   **How to Use:** Use a Purified Gem on one of your owned, non-Shadow Pokémon.
-*   **Immunization Effect:** Once immunized, a Pokémon becomes permanently resistant to becoming a Shadow Pokémon.
-*   **Visual Feedback:** A message will confirm when a Pokémon has been successfully immunized. Note that you cannot immunize a Pokémon that is already in a Shadow state.
+Use a stack of **eight Shadow Shards** on a Relic Stone to receive one ![Purified Gem](https://raw.githubusercontent.com/wiki/JayemCeekay/Cobblemon-Shadowed-Hearts/images/items/purified-gem.png) **Purified Gem**. Use it on your own **non-Shadow Pokémon** to give it the **Purity Ribbon**. This protects it from the automatic wild Shadow roll and from the Umbra Infuser. Capture-ball corruption and forced admin conversion can still affect it. The Colosseum, XD, and Pokémon GO presets disable the gem’s effect.
