@@ -1,128 +1,45 @@
-### Scents and the Expanded Scent System
+Use a scent on your own sent-out Shadow Pokémon to lower its **Heart Gauge**. Under the default rules, each Pokémon can take one dose every **five minutes**. That cooldown covers every scent, so you can give the second dose of a batch to another Pokémon right away.
 
-In ShadowedHearts, **Scents** are consumable items used to open a Shadow Pokémon's heart. While traditional scents provide a steady reduction to the Heart Gauge, the **Expanded Scent System** introduces a more complex web of nature affinities and scent categories, allowing trainers to optimize the purification process.
+## Brew your first batch
 
----
+Place a Cobblemon **Campfire Pot** of any color on a lit campfire or soul campfire. For two doses of **Joy Scent**, add an oxeye daisy, wheat seeds, sugar, and a glass bottle, one of each. Put them in the ingredient slots in any order, leave the seasoning slot empty, and press **Cook**.
 
-### Basic Scent Mechanics
+![Campfire Pot recipe for two Joy Scents using an oxeye daisy, wheat seeds, sugar, and a glass bottle.](https://raw.githubusercontent.com/wiki/JayemCeekay/Cobblemon-Shadowed-Hearts/images/recipes/joy-scent.png)
 
-Scents are used by interacting (right-clicking) with a Shadow Pokémon in the world while holding the scent item.
+## Pick a scent for your Pokémon
 
-*   **Heart Gauge Reduction:** Using a scent directly reduces the Pokémon's Heart Gauge meter.
-*   **Cooldown:** There is a configurable cooldown (default: 5 minutes / 300 seconds) between scent applications on the same Pokémon. This prevents spamming scents to instantly purify a Pokémon.
-*   **Consumption:** Each use consumes one scent item from the stack.
+The flower determines the scent family. Find your Pokémon’s nature in the right column for the family it likes best. If its nature is still hidden, watch the action bar when you use a scent. It tells you when your Pokémon likes or dislikes that family.
 
----
+| Family | Flower | Tier 1 | Tier 2 | Tier 3 | Natures that like it best |
+| --- | --- | --- | --- | --- | --- |
+| Soothing | Oxeye Daisy | ![Joy Scent](https://raw.githubusercontent.com/wiki/JayemCeekay/Cobblemon-Shadowed-Hearts/images/items/joy-scent.png) Joy | Tranquil | Meadow | Calm, Gentle, Relaxed, Bashful, Timid |
+| Stimulating | Dandelion | ![Spark Scent](https://raw.githubusercontent.com/wiki/JayemCeekay/Cobblemon-Shadowed-Hearts/images/items/spark-scent.png) Spark | Excite | Focus | Hasty, Jolly, Naive, Lax, Rash |
+| Affectionate | Poppy | ![Familiar Scent](https://raw.githubusercontent.com/wiki/JayemCeekay/Cobblemon-Shadowed-Hearts/images/items/familiar-scent.png) Familiar | Comfort | Hearth | Lonely, Docile, Hardy, Quirky, Careful |
+| Clarifying | Cornflower | ![Insight Scent](https://raw.githubusercontent.com/wiki/JayemCeekay/Cobblemon-Shadowed-Hearts/images/items/insight-scent.png) Insight | Lucid | Vivid | Modest, Mild, Quiet, Serious, Sassy |
+| Resolute | Azure Bluet | ![Grounding Scent](https://raw.githubusercontent.com/wiki/JayemCeekay/Cobblemon-Shadowed-Hearts/images/items/grounding-scent.png) Grounding | Steady | Resolve | Brave, Adamant, Impish, Naughty, Bold |
 
-### Scent Categories and Tiers
+Each Campfire Pot recipe uses **one flower** plus one of each ingredient listed below and yields **two doses**. Picking up a Campfire Pot unlocks all 15 recipes.
 
-The expanded system categorizes scents into five distinct types, each available in three tiers of potency (Multiplier 1, 2, and 3).
+| Tier | Ingredients to add to the flower |
+| --- | --- |
+| 1 | Wheat seeds, sugar, glass bottle |
+| 2 | Honeycomb, sugar, glass bottle |
+| 3 | Honeycomb, amethyst shard, glass bottle |
 
-| Category | Tier 1 | Tier 2 | Tier 3 |
-| :--- | :--- | :--- | :--- |
-| **Soothing** | `Joy Scent` | `Tranquil Scent` | `Meadow Scent` |
-| **Stimulating** | `Spark Scent` | `Excite Scent` | `Focus Scent` |
-| **Affectionate** | `Familiar Scent` | `Comfort Scent` | `Hearth Scent` |
-| **Clarifying** | `Insight Scent` | `Lucid Scent` | `Vivid Scent` |
-| **Resolute** | `Grounding Scent` | `Steady Scent` | `Resolve Scent` |
+## How much does a dose help?
 
----
+With the default expanded scent rules, a dose removes **100 × tier × nature affinity** Heart Gauge points, up to the amount remaining. Affinity can be 0.5×, 0.75×, 1×, 1.25×, or 1.5×. Even a disliked scent helps. A Calm Pokémon favors Soothing scents, so Joy can remove **150 points**, Tranquil **300**, and Meadow **450**.
 
-### Nature Affinities
+A dose is spent when it lowers the gauge or clears an episode under rules that allow it. If the gauge has reached zero, your Pokémon is ready for the final purification step. [Purification guide](https://github.com/JayemCeekay/Cobblemon-Shadowed-Hearts/wiki/Purification)
 
-The Expanded Scent System relies on **Nature Affinities**. Every Pokémon nature has a preference for certain scent types, which modifies the effectiveness of the scent.
+## Classic scents and gameplay presets
 
-#### Affinity Multipliers
-The effectiveness of a scent is calculated by: `Base Reduction * Scent Tier Multiplier * Affinity Multiplier`.
+With expanded scents turned off, your world uses its nature-based care table to calculate potency. You can also brew **one dose** by using an ingredient on a water cauldron. Each brew uses one level of water.
 
-*   **Strong Like (1.5x):** The Pokémon's primary preferred scent type.
-*   **Like (1.25x):** A scent type that resonates well with the nature.
-*   **Neutral (1.0x):** Standard effectiveness.
-*   **Dislike (0.75x):** The Pokémon is less receptive to this scent.
-*   **Strong Dislike (0.5x):** The scent is highly ineffective for this nature.
+| Use on the cauldron | Scent you receive |
+| --- | --- |
+| Pink Petals | Joy |
+| Glow Berries | Excite |
+| Phantom Membrane | Vivid |
 
-#### Nature-to-Type Mapping (Primary Preference)
-Each of the 25 Pokémon natures is assigned a primary preferred scent type:
-
-*   **Soothing:** Calm, Gentle, Relaxed, Bashful, Timid
-*   **Stimulating:** Hasty, Jolly, Naive, Lax, Rash
-*   **Affectionate:** Lonely, Docile, Hardy, Quirky, Careful
-*   **Clarifying:** Modest, Mild, Quiet, Serious, Sassy
-*   **Resolute:** Brave, Adamant, Impish, Naughty, Bold
-
----
-
-### Configuration (`common.toml`)
-
-The scent system can be adjusted in the `[scent]` section of the `common.toml` file:
-
-*   **`cooldownSeconds`**: Sets the time in seconds between scent uses (Default: `300`).
-*   **`expandedSystemEnabled`**: Toggles the nature-based affinity system. If disabled, all scents fall back to a nature-based baseline similar to Pokémon XD (Default: `true`).
-
----
-
-### Summary of Effects
-When a scent is used, the game provides visual feedback in the action bar:
-*   **Preferred Scent:** A green message confirms the Pokémon liked the scent (Strong Like or Like).
-*   **Disliked Scent:** A red message indicates the Pokémon was not fond of the scent (Dislike or Strong Dislike).
-*   **Cooldown Active:** A message informs the trainer of the remaining time before another scent can be used.
-
-### Scent Crafting and Recipes
-
-In ShadowedHearts, Scents are essential tools for opening the hearts of Shadow Pokémon. These items are crafted using the **Cooking Pot** (a Cobblemon feature), combining natural ingredients with a glass bottle to create specialized aromatic blends.
-
----
-
-### Crafting Process
-
-To craft a scent, you must use a **Cooking Pot**. The recipes are shapeless, meaning you simply need to provide the correct ingredients to the pot. Each successful craft yields one Scent item.
-
-#### General Recipe Components:
-*   **Base:** A `Glass Bottle` is required for all scent recipes.
-*   **Aromatic Ingredient:** Usually a flower or plant that defines the scent's category.
-*   **Sweetener/Stabilizer:** Many recipes use `Sugar` or `Honey`, though some advanced scents use more specialized materials.
-
----
-
-### Scent Recipes
-
-Scents are divided into categories, each with three tiers of potency. All recipes below are for the **Cooking Pot**.
-
-| Category | Scent | Ingredients |
-| :--- | :--- | :--- |
-| **Soothing** | `Joy Scent` | `Pink Petals`, `Sweet Berries`, `Sugar`, `Glass Bottle` |
-| | `Tranquil Scent` | `Blue Orchid`, `Wheat`, `Sugar`, `Glass Bottle` |
-| | `Meadow Scent` | `Oxeye Daisy`, `Fern`, `Wheat Seeds`, `Glass Bottle` |
-| **Stimulating** | `Spark Scent` | `Sunflower`, `Cocoa Beans`, `Sugar`, `Glass Bottle` |
-| | `Excite Scent` | `Glow Berries`, `Amethyst Shard`, `Sugar`, `Glass Bottle` |
-| | `Focus Scent` | `Torchflower`, `Paper`, `Sugar`, `Glass Bottle` |
-| **Affectionate** | `Familiar Scent` | `Peony`, `String`, `Sweet Berries`, `Glass Bottle` |
-| | `Comfort Scent` | `Rose Bush`, `Bread`, `Sugar`, `Glass Bottle` |
-| | `Hearth Scent` | `Lily of the Valley`, `Honeycomb`, `Coal`, `Glass Bottle` |
-| **Clarifying** | `Insight Scent` | `Allium`, `Paper`, `Sugar`, `Glass Bottle` |
-| | `Lucid Scent` | `Cornflower`, `Lapis Lazuli`, `Sugar`, `Glass Bottle` |
-| | `Vivid Scent` | `Phantom Membrane`, `Glow Ink Sac`, `Paper`, `Glass Bottle` |
-| **Resolute** | `Grounding Scent` | `Fern`, `Moss Carpet`, `Clay Ball`, `Glass Bottle` |
-| | `Steady Scent` | `Flint`, `Gravel`, `Cobblestone`, `Glass Bottle` |
-| | `Resolve Scent` | `Mangrove Roots`, `Mud`, `Wheat`, `Glass Bottle` |
-
----
-
-### Cauldron Recipes (Legacy/Standard System)
-
-When the **Expanded Scent System** is disabled in the `common.toml` configuration, the mod simplifies the scent variety to the three original tiers (Joy, Excite, and Vivid). In this mode, scents are obtained by interacting with a **Water Cauldron** using a specific ingredient.
-
-Each interaction consumes **one level of water** from the cauldron and produces one scent.
-
-| Scent | Ingredient | Method |
-| :--- | :--- | :--- |
-| `Joy Scent` | `Pink Petals` | Right-click on Water Cauldron |
-| `Excite Scent` | `Glow Berries` | Right-click on Water Cauldron |
-| `Vivid Scent` | `Phantom Membrane` | Right-click on Water Cauldron |
-
----
-
-### Tips for Efficient Crafting
-*   **Automation:** Since many recipes share common ingredients like Sugar and Glass Bottles, keeping a stock of these near your Cooking Pot is recommended.
-*   **Ingredient Gathering:** Flowers are the primary bottleneck for scent production. Consider establishing a flower forest or using bone meal on grass in specific biomes to gather the required flora for your Pokémon's preferred scents.
-*   **Nature Matching:** Before crafting large quantities, check your Pokémon's [Nature Affinity](Scents-and-the-Expanded-Scent-System#nature-affinities) to ensure you are crafting the most effective scent for its personality.
+The **Colosseum**, **XD**, and **Pokémon GO** presets use these three classic scents and remove the cooldown. Under Colosseum and XD rules, a scent can also calm your Pokémon during an episode of Hyper or Reverse Mode. [Hyper Mode and Reverse Mode](https://github.com/JayemCeekay/Cobblemon-Shadowed-Hearts/wiki/Hyper-Mode-and-Reverse-Mode)
