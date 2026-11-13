@@ -1,44 +1,35 @@
-Shadow Pokémon are Pokémon whose hearts have been "locked," a process often involving corruption or experimental manipulation. In Shadowed Hearts, these Pokémon possess unique visual effects, specialized "Shadow Moves," and several restrictions until they are fully purified.
+Open your Shadow Pokémon’s summary to see its five-bar **Heart Gauge**. The filled portion shows how much of its heart is still closed. Each species has a default gauge capacity, so two Pokémon with five full bars can need different amounts of care.
 
----
+## Recognize a Shadow Pokémon
 
-### Features of Shadow Pokémon
+A dark aura is a clue. An ordinary Pokémon wearing a **Shadow Shard** in its cosmetic slot can also display an aura. Use an **Aura Reader** to confirm a sighting in the wild, or check for the Heart Gauge in the summary of a Pokémon you own. [Aura Reader](https://github.com/JayemCeekay/Cobblemon-Shadowed-Hearts/wiki/Aura-Reader)
 
-#### 1. Visual Aura and Effects
+![Screenshot placeholder for a Shadow Pokémon with its aura visible in the overworld.](https://raw.githubusercontent.com/wiki/JayemCeekay/Cobblemon-Shadowed-Hearts/images/screenshots/shadow-pokemon-aura.png)
 
-![alt](https://cdn.modrinth.com/data/A8Qdw4kv/images/05af181ce66016b4fbe9275bee2f9801ded8f338_350.webp)
+## Open its heart
 
-Shadow Pokémon emit a distinct dark aura. This aura is purely visual and serves as the primary way to identify a Shadow Pokémon in the wild or in battle.
+- **Travel with it in your party.** Under the default rules, every 256 blocks of horizontal travel lowers its gauge. It can stay in its Poké Ball. A held **Heart Soothe Bell** increases that Pokémon’s walking reduction by 25%.
+- **Send it into battle.** Each Shadow Pokémon receives a reduction the first time it takes the field in a battle. Your opening Pokémon and later switch-ins both qualify. Using **Call** to calm it during Hyper or Reverse Mode gives a separate reduction. [Hyper Mode and Reverse Mode](https://github.com/JayemCeekay/Cobblemon-Shadowed-Hearts/wiki/Hyper-Mode-and-Reverse-Mode)
+- **Use a scent or set up a Purification Chamber.** Apply a scent to your own sent-out Pokémon. The amount it helps depends on the scent and the Pokémon’s nature. In a Chamber, place your Shadow Pokémon in the center and arrange support Pokémon around it to help open its heart as you travel. [Scents](https://github.com/JayemCeekay/Cobblemon-Shadowed-Hearts/wiki/Scents) · [Purification](https://github.com/JayemCeekay/Cobblemon-Shadowed-Hearts/wiki/Purification)
 
-#### 2. Shadow Moves
+## Read the milestones
 
-![alt](https://cdn.modrinth.com/data/A8Qdw4kv/images/4423af4b5a675e3de5cdee3aebb869a9e6e3f3c6_350.webp)
+| Heart Gauge remaining | What opens under the default rules |
+| --- | --- |
+| Above 80% | The Pokémon normally uses only Shadow moves in battle. |
+| 80% or less | It can use its first available ordinary move. |
+| 40% or less | It can use a second ordinary move. Its summary reveals nature, level, EXP, EVs, and IVs. |
+| 20% or less | It can use a third ordinary move. If it has several Shadow moves, eligible ordinary moves can replace extras. |
+| Exactly zero points | It’s ready for purification at a **Relic Stone** or with **Purify** in a Chamber. |
 
-Shadow Pokémon come with specialized Shadow Moves (e.g., `Shadow Rush`, `Shadow Blast`, `Shadow Bolt`).
-*   **Unlocked Strength:** Shadow moves are super-effective against all non-Shadow Pokémon (if enabled in config).
-*   **Move Slots:** When a wild Shadow Pokémon spawns, it typically replaces its first few move slots with Shadow Moves (usually starting with `Shadow Rush`).
+![Screenshot placeholder for a partially open Heart Gauge in a Pokémon’s summary.](https://raw.githubusercontent.com/wiki/JayemCeekay/Cobblemon-Shadowed-Hearts/images/screenshots/heart-gauge-summary.png)
 
-#### 3. The Heart Gauge
+The move and stat milestones use the rounded percentage. If the gauge reads **0%** but your Pokémon can’t be purified, scan it with your Aura Reader to see the exact points remaining.
 
-![alt](https://cdn.modrinth.com/data/A8Qdw4kv/images/517e192768fe0235297ed1fb4c93952390377758_350.webp)
+## Train and battle with a Shadow Pokémon
 
-Every Shadow Pokémon has a **Heart Gauge** consisting of 5 bars (divided into a meter). As the Pokémon interacts with its trainer, this gauge slowly opens.
-*   **Hyper Mode & Reverse Mode:** As the heart opens, Pokémon may enter **Hyper Mode** or **Reverse Mode**, volatile states that affect their behavior in battle.
-*   **Hidden Information:** While the Heart Gauge is high (more than 2 bars remaining), several pieces of information are hidden from the trainer:
-    *   **Nature** is hidden.
-    *   **Level and Experience** progress are hidden.
-    *   **EVs and IVs** are hidden.
-*   **Move Unlocking:** As the Heart Gauge decreases, the Pokémon's original moves are gradually "revealed," replacing its Shadow Moves one by one.
+Under the default rules, a Shadow Pokémon saves earned EXP and EVs until purification, when normal training caps apply. Evolution, friendship changes, trading, renaming, and ordinary move teaching and editing are restricted while its heart is closed.
 
----
+A newly corrupted Pokémon normally receives one Shadow move. Damaging Shadow moves are super effective against ordinary Pokémon, and other Shadow Pokémon resist them. Use a **Shadow TM** to teach a specific eligible Shadow move, or a **Shadow Scale** to replace a selected move with a random eligible alternative.
 
-### Restrictions on Shadow Pokémon
-
-To reflect their "locked" state, Shadow Pokémon face several limitations until they are purified:
-
-*   **No Experience Gain:** Shadow Pokémon do not gain experience from battles or rare candies. Instead, any experience earned is "buffered" and only granted upon purification.
-*   **No EVs:** Effort Values (EVs) are also buffered and not applied to stats until purification.
-*   **No Evolution:** Shadow Pokémon cannot evolve through leveling, stones, or other triggers.
-*   **No Nicknaming:** Trainers cannot change the nickname of a Shadow Pokémon.
-*   **No Trading:** Shadow Pokémon cannot be traded between players.
-*   **Move Limitations:** You cannot use TMs/HMs on Shadow Pokémon or change their moves through traditional means while they are shadow-locked.
+A Pokémon’s **maximum** Heart Gauge also affects how difficult it is to catch. When it becomes Shadow, that capacity sets a target of up to five perfect IVs under the default rules. Existing perfect IVs count toward the target.
