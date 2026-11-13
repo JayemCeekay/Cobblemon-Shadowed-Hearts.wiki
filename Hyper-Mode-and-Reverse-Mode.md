@@ -1,51 +1,27 @@
-### Shadow Pokémon Volatile States: Hyper Mode and Reverse Mode
+When the battle log announces **Hyper Mode** or **Reverse Mode**, choose **Call** to calm your Shadow Pokémon. Call uses that Pokémon’s action for the turn. In a double battle, choose it when giving orders to the affected Pokémon.
 
-As a Shadow Pokémon's Heart Gauge opens, the internal struggle between its locked heart and its natural instincts can cause it to enter volatile emotional states. These states, known as **Hyper Mode** and **Reverse Mode**, significantly alter the Pokémon's behavior in battle and affect the purification process.
+![Screenshot placeholder for the Call action in the battle menu.](https://raw.githubusercontent.com/wiki/JayemCeekay/Cobblemon-Shadowed-Hearts/images/screenshots/battle-call.png)
 
----
+## What each mode does
 
-### Hyper Mode
+Under the default rules, a Shadow Pokémon can enter either mode, one at a time. Its nature and the number of bars remaining in its Heart Gauge affect how likely it is to enter a mode.
 
-**Hyper Mode** is a state of extreme aggression and instability. It typically occurs when the Heart Gauge is partially open but still contains significant corruption.
+| | Hyper Mode | Reverse Mode |
+| --- | --- | --- |
+| When it can start | Just before the Pokémon uses a Shadow move. Entering Hyper Mode can interrupt that attack. | After the Pokémon attempts a move, even if it misses. If sleep or flinching prevents the attempt, there’s no entry check. |
+| What to watch for | During the episode, ordinary move orders have a **90% chance of disobedience**. The Pokémon might use a different move, refuse to act, or lash out. It still obeys Shadow move orders. | The Pokémon loses **1/16 of its base maximum HP** at the end of each turn while affected. |
+| How it can end | Use **Call**. It also has a **1 in 256** chance to calm itself at the end of each turn. Fainting ends the episode. | Use **Call** to stop the recurring damage. Fainting also ends the episode. |
 
-#### 1. Activation
-*   **Triggers:** A Shadow Pokémon has a chance to enter Hyper Mode at the start of its turn if it is not already in a volatile state.
-*   **Nature & Gauge Influence:** The probability of entering Hyper Mode depends on the Pokémon's **Nature** and the number of **bars remaining** in its Heart Gauge. Some natures are much more prone to flying into a rage as their heart begins to open.
-*   **Visual Indicator:** Upon entering, a message will state that the Pokémon "flew into HYPER MODE!" and its aura may pulse with increased intensity.
+## Call and held items
 
-#### 2. Effects in Battle
-While in Hyper Mode, a Pokémon becomes highly unpredictable and may disobey its trainer:
-*   **Disobedience:** There is a high chance (90% by default) that the Pokémon will ignore its assigned move (unless it is a Shadow Move).
-*   **Erratic Behaviors:** If it disobeys, it will randomly perform one of the following actions:
-    *   **Using a Different Move:** Selfishly uses one of its other known moves instead of the one ordered.
-    *   **Attacking an Ally:** Turns its aggression toward a teammate in double battles.
-    *   **Thrashing (Self-Harm):** Lashes out wildly, dealing damage to itself (1/8th of its max HP).
-    *   **Lashing Out at Trainer:** Directed anger at the trainer (purely mechanical "refusal to act").
-    *   **Attempting to Use Item:** Tries to use its held item without permission.
-    *   **Returning to Ball:** Ignores orders and attempts to switch itself out of battle.
-*   **Shadow Move Priority:** Shadow Moves are generally exempted from these disobedience checks, as they are fueled by the very corruption causing the state.
+Calling your Shadow Pokémon out of either mode also lowers its **Heart Gauge**. The amount depends on its nature. Under the default rules, Call can wake a sleeping Pokémon, even when the same Call calms an episode. Calling an awake Pokémon outside either mode raises its accuracy by one stage. [Heart Gauge guide](https://github.com/JayemCeekay/Cobblemon-Shadowed-Hearts/wiki/Shadow-Pok%C3%A9mon)
 
-#### 3. Ending Hyper Mode
-*   **The "Call" Command:** Using the **Call** action during battle is the most reliable way to snap a Pokémon out of Hyper Mode, immediately returning it to its senses.
-*   **Natural Recovery:** There is a very small chance at the end of each turn for the Pokémon to calm down on its own.
-*   **Post-Battle:** Hyper Mode can persist outside of battle as a status aspect until cleared or cured via the Call command.
+![Calming Sachet item icon](https://raw.githubusercontent.com/wiki/JayemCeekay/Cobblemon-Shadowed-Hearts/images/items/calming-sachet.png) Give your Pokémon a **Calming Sachet** to hold before battle if you want it to recover automatically. The Sachet is consumed when it cures an episode.
 
----
+## If your world uses a gameplay preset
 
-### Reverse Mode
+- **Colosseum:** Your Shadow Pokémon can enter Hyper Mode when it attempts **Shadow Rush**.
+- **XD:** Your Shadow Pokémon can enter Reverse Mode. Its species and remaining Heart Gauge determine its entry chance.
+- **Pokémon GO:** Both modes are disabled.
 
-**Reverse Mode** is a state of deep internal conflict and exhaustion, often described as the Pokémon's heart "reversing" its flow. It is generally encountered as the Heart Gauge becomes very low.
-
-#### 1. Activation
-*   **Triggers:** Reverse Mode is primarily triggered after a Shadow Pokémon performs a **Shadow Move**.
-*   **Nature & Gauge Influence:** Similar to Hyper Mode, the chance of entering this state is determined by the Pokémon's **Nature** and its current **Heart Gauge** progress.
-*   **Conflict:** A Pokémon cannot be in both Hyper Mode and Reverse Mode simultaneously; entering one will typically clear the other.
-
-#### 2. Effects in Battle
-Reverse Mode is characterized by lethargy and physical strain rather than the aggression of Hyper Mode:
-*   **Residual Damage:** At the end of every turn, the Pokémon takes damage (1/16th of its max HP) as the "reverse flow" within its heart takes a toll on its body.
-
-#### 3. Ending Reverse Mode
-*   **The "Call" Command:** Using the **Call** command will successfully end Reverse Mode and clear the volatile state.
-*   **Purification Progress:** Interestingly, while Reverse Mode is physically taxing, it is often seen as a sign that the Pokémon is very close to being ready for final purification at the Relic Stone.
-*   **Post-Battle:** This state remains attached to the Pokémon's aspects until cleared, appearing in the summary UI with a distinct magenta aura.
+Under the Colosseum and XD presets, a **Joy**, **Excite**, or **Vivid Scent** can calm your own sent-out Shadow Pokémon. These presets disable the Calming Sachet’s effect. [Scents guide](https://github.com/JayemCeekay/Cobblemon-Shadowed-Hearts/wiki/Scents)
