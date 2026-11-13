@@ -1,54 +1,37 @@
-### Radical Cobblemon Trainers (RCT) Integration
+Use the Radical Cobblemon Trainers (RCT) integration to give a particular trainer or an entire trainer type a Shadow Pokémon. Install RCTMod and its dependencies on the server. Shadowed Hearts enables the integration by default when it detects RCTMod. If catalog rules appear to have no effect, check `enabled` under `[modIntegrations.rctmod]` in the active `common.toml`. [Find the active configuration file](https://github.com/JayemCeekay/Cobblemon-Shadowed-Hearts/wiki/Configuration#edit-the-active-file)
 
-The **Radical Cobblemon Trainers (RCT)** integration is an optional feature that allows ShadowedHearts to automatically inject Shadow Pokémon into trainers provided by the RCT mod. This eliminates the need for manual entity tagging, allowing for seamless encounters with Shadow Pokémon during battles with specific trainer types or series (such as Team Rocket).
+## Set a rule in game
 
----
+1. With **operator permission level 2 or higher**, run `/sh npc edit` and open **RCT Trainer Rules → Browse**.
+2. Choose **RCT trainers** for one trainer definition or **RCT types** for a whole type. Check the catalog ID before choosing **Set behavior**. You can set a rule before the trainer spawns. To change an existing entry, open **Saved rules**.
+3. Choose the behavior and maximum, review the target, and select **Apply setup**. Start a new battle with a matching trainer to try the rule. [Trainer and NPC Editor](https://github.com/JayemCeekay/Cobblemon-Shadowed-Hearts/wiki/Trainer-and-NPC-Editor)
 
-### How the Integration Works
+## Which rule wins?
 
-When enabled, the integration hooks into the battle creation process of RCT. Just before a battle begins, ShadowedHearts checks the trainer's type and unique identifier against its configuration. If a match is found, the mod automatically applies the necessary [NPC Shadow Injection](NPC-Shadow-Injection) tags to the NPC entity for that specific battle instance.
+Shadowed Hearts selects one catalog rule when it prepares the trainer’s team.
 
-*   **Non-Persistent Changes:** Like standard NPC injection, these changes are scoped to the battle. The trainer's persistent party remains unchanged once the fight is over.
+1. **Exact trainer ID comes first.** An entry in `trainers` beats a type match, even if the type match is in a higher-priority section.
+2. **Ties use Replace → Append → Convert.** If two sections match the exact ID, the first in that order wins. If only the type matches, the same order applies. Within a section, a `typePresets` mapping takes priority over a plain `trainerTypes` entry.
+3. **Exclusions apply to one section.** Adding the trainer’s catalog ID to Replace’s `trainerBlacklist` skips Replace for that trainer. Append or Convert can still match.
 
----
+A matching section supplies a starting behavior and a maximum of one Shadow Pokémon. Its preset can change those values, and explicit fields in the catalog rule override its preset. A preset or direct setting on the individual NPC can override the catalog rule for that field. To see which value won, run `/sh npc inspect <UUID>` on the loaded trainer, using its entity UUID.
 
-### Configuration (`common.toml`)
+## Two examples from the default configuration
 
-The integration is highly customizable through the `[modIntegrations.rctmod]` section of the `common.toml` configuration file (located in `config/shadowedhearts/common.toml`).
+| Trainer type | Matching rule | What happens in battle |
+| --- | --- | --- |
+| **Team Rocket** (`team_rocket`) | Replace selects `shadowedhearts:team_rocket`. | Up to one eligible non-Shadow team member is replaced by a Shadow Pokémon from the Team Rocket pool. The preset checks for duplicate species and minimum evolution levels. An entry without its own level uses the lead Pokémon’s level. |
+| **Normal** (`normal`) | Append and Convert both map this type to `shadowedhearts:normal_20`. Append wins the tie, and the preset sets the behavior to **Convert existing**. | Each eligible team member gets a **20%** roll until one becomes Shadow or the game runs out of candidates. A trainer can finish with no Shadow Pokémon. |
 
-#### 1. General Toggle
-*   `enabled`: Set to `true` to enable the automated integration (default: `false`).
-
-#### 2. Logic Sections
-The config is divided into three primary sections under `[modIntegrations.rctmod]` that determine the injection mode: `append`, `replace`, and `convert`. Each section supports the following options:
-
-*   **`trainerTypes`**: A list of RCT trainer type IDs (e.g., `["team_rocket", "cypher_grunt"]`). Any trainer of this type will receive Shadow Pokémon.
-*   **`typePresets`**: Maps a trainer type to a specific [Injection Preset](NPC-Shadow-Injection#presets) using the format `type=presetId`.
-    *   *Example:* `["team_rocket=shadowedhearts/team_rocket"]`
-*   **`trainers`**: Targets specific trainer identifiers for precise control. Entries follow the format: `"trainer_id;preset_id;additional_tags"`.
-    *   *Example:* `["team_rocket_grunt_0160;shadowedhearts/rocket_grunt;sh_shadow_n2"]`
-*   **`trainerBlacklist`**: A list of trainer types that should *never* receive Shadow Pokémon, even if they match other criteria.
-
----
-
-### Snagging from RCT Trainers
-
-Shadow Pokémon added via this integration are automatically marked as **catchable**. Players with a **Snag Machine** can attempt to capture these Pokémon during the battle.
-
-*   **Identification:** Use an **Aura Reader** to identify which Pokémon in the RCT trainer's party are Shadow Pokémon.
-*   **Capture:** Follow the standard [Snagging Pokémon from NPCs](Snagging-Pokémon-from-NPCs) process to rescue them.
-
----
-
-### Practical Example
-
-To make all Team Rocket Grunts in your world carry one Shadow Pokémon (replacing an existing one), your `common.toml` configuration might look like this:
+If you edit the file by hand, the bundled Replace section uses this list. Edit the existing `typePresets` entry to keep the other mappings you want.
 
 ```toml
-[modIntegrations.rctmod]
-	enabled = true
-
-	[modIntegrations.rctmod.replace]
-		trainerTypes = ["team_rocket"]
-		typePresets = ["team_rocket=shadowedhearts/team_rocket"]
+[modIntegrations.rctmod.replace]
+typePresets = [
+  "team_rocket=shadowedhearts/team_rocket",
+  "team_galactic=shadowedhearts/team_galactic",
+  "team_shadow=shadowedhearts/team_shadow"
+]
 ```
+
+To build a pool or trainer preset for your own map, see [NPC Shadow Pokémon Injection](https://github.com/JayemCeekay/Cobblemon-Shadowed-Hearts/wiki/NPC-Shadow-Pok%C3%A9mon-Injection). To catch a trainer’s eligible Shadow Pokémon in battle, bring a Snag Machine and select **Snag** before throwing the ball. [Snagging Shadow Pokémon](https://github.com/JayemCeekay/Cobblemon-Shadowed-Hearts/wiki/Snagging-Shadow-Pok%C3%A9mon)
