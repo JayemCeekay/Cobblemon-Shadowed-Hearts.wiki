@@ -1,52 +1,57 @@
-### Shadowed Hearts Custom Pokemon Properties
+Use these properties in Cobblemon commands and Pokémon definitions to create a Shadow encounter, set an individual Heart Gauge, or choose a starting moveset. In a trainer pool, put the same property string in the entry’s `pokemon` field. [NPC trainer pool examples](https://github.com/JayemCeekay/Cobblemon-Shadowed-Hearts/wiki/NPC-Shadow-Pok%C3%A9mon-Injection#ship-a-pool-and-preset-in-a-datapack)
 
-This page documents the custom Pokemon properties added by the Shadowed Hearts mod. These properties can be used in Cobblemon property strings (e.g., for commands like `/pokegive`) to customize Pokemon with Shadowed Hearts-specific data. **Many of these do nothing unless the `sh_shadow` property, or the `shadowedhearts:shadow` aspect is already applied.**
+## Create a Shadow encounter
 
-| Property Key | Description | Expected Value                                                       | Example(s)                                    |
-| :--- | :--- |:---------------------------------------------------------------------|:----------------------------------------------|
-| `sh_shadow` | Flag that marks a Pokemon as a Shadow Pokemon. | None (boolean flag)                                                  | `sh_shadow`                                   |
-| `sh_shadow_chance` | Sets a percentage chance for the Pokemon to become a Shadow Pokemon upon application. | Integer (0-100), Percentage (e.g., `25%`), or Decimal (e.g., `0.25`) | `sh_shadow_chance=25`, `sh_shadow_chance=0.5` |
-| `sh_heartgauge` | Sets the current heart gauge value of a Shadow Pokemon. | Integer                        | `sh_heartgauge=5000`                          |
-| `sh_exposure` | Sets the exposure level of the Pokemon. | Double                                                               | `sh_exposure=10.5`                            |
-| `sh_immunized` | Marks whether the Pokemon has been immunized. | Boolean (`true`/`false`)                                             | `sh_immunized=true`                           |
-| `sh_scent_cooldown`| Sets the timestamp (in milliseconds) of the last scent use. | Long                                                                 | `sh_scent_cooldown=1738159140000`             |
-| `sh_xp_buf` | Sets the amount of XP stored in the Pokemon's XP buffer. | Integer                                                              | `sh_xp_buf=5000`                              |
-| `sh_ev_buf` | Sets the Effort Values (EVs) stored in the buffer. | 6 comma-separated Integers (HP, Atk, Def, SpA, SpD, Spe)             | `sh_ev_buf=252,252,4,0,0,0`                   |
+To spawn a Shadow Lugia with **1,234 Heart Gauge points remaining out of 31,000**, run:
 
----
+```text
+/spawnpokemon lugia sh_shadow sh_heartgaugemax=31000 sh_heartgauge=1234
+```
 
-#### Property Details
+Use `sh_shadow` by itself to apply Shadow status. A newly created Shadow Pokémon normally starts with a full gauge. Set `sh_heartgauge=0` to make it ready for the purification ceremony. [Purification guide](https://github.com/JayemCeekay/Cobblemon-Shadowed-Hearts/wiki/Purification)
 
-### `sh_shadow`
-*   **Purpose:** Directly applies the shadow aspect to a Pokemon.
-*   **Logic:** When applied, it uses `ShadowService` to force the Pokemon into its shadow state.
+To give each Eevee in an encounter template a **25% chance** to be Shadow, use `eevee sh_shadow_chance=25%`. Each new Eevee gets its own roll. If the game applies the same parsed property to that Eevee again, it reuses the result. To filter for Pokémon that are already Shadow, use `sh_shadow`.
 
-### `sh_shadow_chance`
-*   **Purpose:** Allows for randomized shadow assignment.
-*   **Formats:** 
-    *   `sh_shadow_chance=25` (25% chance)
-    *   `sh_shadow_chance=25%` (25% chance)
-    *   `sh_shadow_chance=0.25` (25% chance)
+| Chance value | Meaning |
+| --- | --- |
+| `25%`, `25`, or `0.25` | 25% |
+| `0.25%` | One quarter of one percent |
+| `1` or `1%` | 1% |
+| `1.0` or `100%` | 100% |
 
-### `sh_ev_buf`
-*   **Purpose:** Stores EVs that are currently "buffered" (often used for Shadow Pokemon purification mechanics).
-*   **Requirement:** Must contain exactly 6 integer values representing the standard EV stats in order: HP, Attack, Defense, Special Attack, Special Defense, Speed.
+Use a percent sign in encounter definitions to make the odds explicit. The server’s separate `chancePercent` setting for natural wild spawns always uses percentage points. [Wild spawn configuration](https://github.com/JayemCeekay/Cobblemon-Shadowed-Hearts/wiki/Configuration#edit-the-active-file)
 
-### `sh_heartgauge`
-*   **Purpose:** Tracks the purification progress of a Shadow Pokemon. A value of 0 indicates the Pokemon is ready for purification.
+## Choose the starting moves
 
-### `sh_exposure`
-*   **Purpose:** Sets the current exposure level of the Pokemon, which directly influences the chances of turning Shadow near Shadowfall Meteoroid blocks.
-*   **Value:** A double representing the exposure level.
+```text
+/spawnpokemon houndour level=30 sh_shadow sh_shadow_moves=shadowrush,bite
+```
 
-### `sh_immunized`
-*   **Purpose:** Indicates whether the Pokemon has received immunization, potentially protecting it from certain effects or status changes.
-*   **Value:** `true` or `false`.
+Under default rules, this level 30 Shadow Houndour starts with **Shadow Rush** in its first slot and **Bite** in its second. The other two slots start empty. Give `sh_shadow_moves` one to four distinct, registered move IDs in the order you want, separated by commas without spaces. You can mix ordinary and Shadow moves. When the Pokémon GO move rules are enabled, Frustration takes priority. [Gameplay presets](https://github.com/JayemCeekay/Cobblemon-Shadowed-Hearts/wiki/Gameplay-Presets-and-Snapshots#choose-a-preset)
 
-### `sh_scent_cooldown`
-*   **Purpose:** Manages the cooldown period for using scents on the Pokemon by storing the epoch timestamp of the last use.
-*   **Value:** A long integer representing milliseconds.
+## Set protection or appearance
 
-### `sh_xp_buf`
-*   **Purpose:** Stores accumulated Experience Points (XP) in a buffer, typically released upon purification for Shadow Pokemon.
-*   **Value:** An integer representing the total XP stored.
+| Property | What it does |
+| --- | --- |
+| `sh_immunized=true` | Protects the Pokémon from automatic wild conversion and Pokémon conversion in the Umbra Infuser. Special ball effects and forced operator conversion can still turn it Shadow. |
+| `sh_aura_style=colosseum` | Chooses how this Pokémon’s aura looks when visible. The choices are `signature`, `colosseum`, `xd_faithful`, and `default`. Use `default` to follow the server’s style. |
+
+To turn an existing party member Shadow, an operator with permission level 2 or higher can use the command below. It targets your **first party slot** and sets the remaining gauge to **5,000 points**, capped at that Pokémon’s maximum.
+
+```text
+/sh shadowify slot @s 1 gauge 5000
+```
+
+## Progress and compatibility properties
+
+The mod maintains these values during play. They are useful when recreating a Pokémon with specific progress.
+
+| Property | What it records |
+| --- | --- |
+| `sh_xp_buf=5000` | EXP held for later release under rules that buffer growth. |
+| `sh_friendship_buf=10` | Friendship held for later release. |
+| `sh_ev_buf=252,252,4,0,0,0` | Buffered EVs in HP, Attack, Defense, Special Attack, Special Defense, and Speed order. Training caps apply when the EVs are granted. |
+| `sh_scent_cooldown` | World game tick of the last successful scent use. Zero is a valid timestamp. Omit this on a new Pokémon if it should accept a scent immediately. |
+| `sh_retained_moves` | Move IDs this individual earned through purification under a compatible learnset. |
+| `sh_move_lifecycle` | History for special move rules, such as `go_shadow:frustration` or `go_purified:return`. |
+| `sh_exposure` | Legacy exposure data. Current natural Shadow encounters use a roll when the Pokémon spawns. |
