@@ -1,56 +1,38 @@
-### Snagging Pokémon from NPCs
+A **Snag Machine** lets you rescue a catchable Shadow Pokémon from an opposing NPC trainer. Wild Shadow Pokémon can be caught with an ordinary Poké Ball. Other players’ Pokémon and an NPC trainer’s ordinary Pokémon are protected from snagging.
 
-In ShadowedHearts, the "Snagging" system allows trainers to capture Shadow Pokémon that are currently owned by NPCs. This is the primary method for obtaining Shadow Pokémon that do not appear naturally in the wild.
+## Make your first snag
 
----
+1. Put a Poké Ball on your hotbar and bring a **Prototype** or **Advanced Snag Machine**. Carrying the machine in your inventory is enough. If you carry both, the game uses the one in a compatible Accessories hand slot first, then your offhand, then your inventory.
+2. Wait for the NPC trainer to send out a catchable Shadow Pokémon. On your turn, choose **Snag** to arm the machine for one throw.
+3. Hide the battle menu with **R** (Cobblemon’s default), aim at the active Shadow Pokémon, and throw the ball. If you miss, choose **Snag** again before throwing another ball.
+4. If the Pokémon breaks free, wait for your machine’s next eligible turn. On a successful snag, the Pokémon keeps its Shadow state and normally goes to your party or PC.
 
-### The Snag Machine
+![Screenshot placeholder for a primed Snag Ball in an NPC trainer battle.](https://raw.githubusercontent.com/wiki/JayemCeekay/Cobblemon-Shadowed-Hearts/images/screenshots/primed-snag-ball.png)
 
-To capture a Pokémon from another trainer, you must be equipped with a **Snag Machine**. This specialized device modifies the functionality of standard Poké Balls, allowing them to bypass the typical "uncatchable" status of NPC-owned Pokémon.
+## Choose a machine
 
-#### 1. Obtaining and Equipping
-*   **Snag Machine Prototype:** The entry-level device for beginners.
-*   **Advanced Snag Machine:** A more powerful version with higher energy capacity.
-*   **Equipping:** Snag Machines are typically equipped in the "Hand" accessory slot (or equipped in the offhand slot) to be functional during battle.
+Both machines work without fuel. The Advanced machine lets you retry sooner and gives the rescued Pokémon a head start toward purification.
 
-#### 2. Energy Mechanics
-The Snag Machine runs on internal energy. 
-*   **Usage Cost:** Every attempt to throw a ball at an NPC's Pokémon consumes energy (default: 10 energy per attempt).
-*   **Recharging:** The machine recharges automatically upon winning battles. The amount of energy gained scales with the difficulty of the defeated opponents (average level and number of NPCs).
-*   **Capacity:** Different tiers of Snag Machines have different maximum energy capacities.
+| Under the default rules | ![Prototype icon](https://raw.githubusercontent.com/wiki/JayemCeekay/Cobblemon-Shadowed-Hearts/images/items/snag-machine-prototype.png) Prototype | ![Advanced icon](https://raw.githubusercontent.com/wiki/JayemCeekay/Cobblemon-Shadowed-Hearts/images/items/snag-machine-advanced.png) Advanced |
+| --- | --- | --- |
+| Earliest retry if a Pokémon breaks free on turn 1 | Turn 3 | Turn 2 |
+| Catch-rate multiplier on a trainer snag | 1× | 1.25× |
+| Heart Gauge removed on a successful snag | None | 10% of the remaining gauge |
 
----
+A miss uses up the armed throw. The turn countdown starts only when the ball reaches an eligible target and makes a capture attempt. If you switch machines, the new machine’s wait is counted from your last valid attempt in that battle.
 
-### How to Snag in Battle
+Each time a Shadow Pokémon breaks free, the selected machine gains **0.05** toward its catch-rate bonus, up to **0.25** by default. The tier multiplier applies after that bonus. The final catch chance also depends on the ball and the Pokémon. Receiving a successful Shadow capture clears the bonus on the selected machine.
 
-Snagging only works in **Trainer Battles** (PvN) and specifically against Pokémon that have been identified as Shadow Pokémon.
+## Crafting recipes
 
-#### 1. The Snag Button
-When you are in a trainer battle and the opponent sends out an eligible Shadow Pokémon, a **Snag Button** (typically represented by a snag arm icon) will appear in the battle interface if you have a Snag Machine equipped.
+Start with the **Prototype**. To upgrade, use it as the center ingredient in the **Advanced** recipe, with a **Purified Gem** directly above it.
 
-#### 2. Arming the Machine
-*   **Activation:** Click the Snag Button to "Arm" the Snag Machine for the current turn.
-*   **Consumption:** Arming the machine consumes the required energy immediately.
-*   **One-Turn Effect:** The machine stays armed only for the current turn. If you do not throw a Poké Ball during that turn, the armed state is lost (and energy is not refunded).
+| Prototype Snag Machine | Advanced Snag Machine |
+| --- | --- |
+| ![Prototype recipe: iron ingots in the corners, Shadow Shard at top center, redstone dust on either side of a copper ingot, and a hopper at bottom center.](https://raw.githubusercontent.com/wiki/JayemCeekay/Cobblemon-Shadowed-Hearts/images/recipes/snag-machine-prototype.png) | ![Advanced recipe: diamonds in the corners, Purified Gem at top center, redstone blocks on either side of the Prototype, and obsidian at bottom center.](https://raw.githubusercontent.com/wiki/JayemCeekay/Cobblemon-Shadowed-Hearts/images/recipes/snag-machine-advanced.png) |
 
-#### 3. Throwing the Ball
-Once armed, select any Poké Ball from your hotbar and throw it at the target Shadow Pokémon. The ball will function as if the Pokémon were wild, using increased difficulty capture rate calculations.
-*   **Success:** If successful, the Pokémon is captured and added to your party or PC. It will retain its Shadow state and moves.
-*   **Failure:** If the Pokémon breaks out, you will need to re-arm the Snag Machine (consuming more energy) on a subsequent turn to try again.
+## If the Snag action is missing or your Pokémon hasn’t arrived
 
----
-
-### Restrictions and Limitations
-
-*   **Trainer Battles Only:** You cannot use the Snag Machine in PvP battles against other players.
-*   **Shadow Only:** Only Shadow Pokémon (injected via the [NPC Shadow Pokémon Injection](NPC-Shadow-Pokémon-Injection) system) can be snagged. Normal Pokémon owned by NPCs remain uncatchable.
-*   **Energy Gate:** If your Snag Machine is out of energy, the Snag Button will not be available.
-*   **Cooldown:** There is a short internal cooldown (default: 1 second/20 ticks) between toggling the armed state to prevent accidental double-spending of energy.
-
----
-
-### After the Snag
-
-Once a Pokémon is successfully snagged from an NPC:
-*   **Original Trainer:** It is marked with a mysterious `?????` original trainer to reflect its history of corruption and "rescue."
-*   **Features:** It follows all standard [Shadow Pokémon features and restrictions](Shadow-Pokémon), including the Heart Gauge and Shadow Moves.
+- **Snag is missing.** Check that you have a machine, that your server allows snagging, and that a catchable Shadow opponent is on the field.
+- **The machine won’t arm again.** Check the retry turn for your tier. There’s also a one-second cooldown by default between presses of **Snag**.
+- **The capture succeeded, but the Pokémon hasn’t arrived.** Check your PC. With **Deliver Snags After Victory** enabled, including under the XD preset, you must win the battle to keep the Pokémon. Losing or fleeing forfeits the snag. If you won with a full party and PC, free a slot for delivery.
