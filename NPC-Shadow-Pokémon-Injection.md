@@ -1,46 +1,83 @@
-### NPC Shadow Pokémon Injection
+Use these commands to give a trainer a Shadow Pokémon in its next battle. You need **operator permission level 2 or higher**. To browse loaded trainers, find an entity UUID, or inspect inherited settings in game, open the [Trainer and NPC Editor](https://github.com/JayemCeekay/Cobblemon-Shadowed-Hearts/wiki/Trainer-and-NPC-Editor).
 
-The **NPC Shadow Pokémon Injection** system allows server owners and map makers to manually designate any NPC to use Shadow Pokémon by applying specific Minecraft entity tags. This is handled by the **NPC Shadow Injector**, which mutates the NPC's party just before a battle begins. These changes are scoped specifically to the battle instance, meaning the NPC's actual persistent party remains untouched after the fight ends.
+## Convert one existing team member
 
----
+Stand beside the Cobblemon NPC you want to change. The selector below picks the nearest loaded native Cobblemon NPC each time you run a command. If trainers are standing together, replace the selector with the intended trainer’s entity UUID.
 
-### Features of NPC Shadow Injection
+```text
+/sh npc inspect @e[type=cobblemon:npc,sort=nearest,limit=1]
+/sh npc set @e[type=cobblemon:npc,sort=nearest,limit=1] enabled true
+/sh npc set @e[type=cobblemon:npc,sort=nearest,limit=1] mode convert
+/sh npc set @e[type=cobblemon:npc,sort=nearest,limit=1] count 1
+/sh npc set @e[type=cobblemon:npc,sort=nearest,limit=1] chance 100
+/sh npc validate @e[type=cobblemon:npc,sort=nearest,limit=1]
+```
 
-The injector is highly customizable through a variety of entity tags that control how, when, and which Pokémon are turned into Shadow Pokémon.
+Start a new battle with that trainer. With a valid setup and at least one eligible non-Shadow team member, one randomly chosen member enters as Shadow and keeps its species and level. The count is a maximum from **0 to 6**. In `convert` mode, the game rolls the percentage for each eligible member until it reaches that maximum or runs out of candidates. [Snagging Shadow Pokémon](https://github.com/JayemCeekay/Cobblemon-Shadowed-Hearts/wiki/Snagging-Shadow-Pok%C3%A9mon)
 
-#### 1. Enabling Shadow Injection
-To enable Shadow Pokémon for an NPC, you must add the primary opt-in tag:
-*   `shadowedhearts:shadow_party`: Required for any injection to occur.
+## Add a Pokémon from a weighted pool
 
-#### 2. Injection Modes
-Modes determine how the NPC's party is modified. Use one of the following:
-*   **Convert (Default):** `shadowedhearts:shadow_mode_convert`
-    *   Randomly selects existing Pokémon in the NPC's party and transforms them into Shadow Pokémon.
-*   **Append:** `shadowedhearts:shadow_mode_append`
-    *   Adds new Shadow Pokémon to the NPC's party, up to the maximum limit of 6.
-*   **Replace:** `shadowedhearts:shadow_mode_replace`
-    *   Replaces existing non-Shadow Pokémon in the party with entirely new Shadow species.
+In the examples below, replace `<UUID>` with the trainer’s entity UUID. Create a pool with a level 28 Gligar and a level 29 Sneasel, then assign it to a trainer with a free team slot.
 
-#### 3. Configuration and Advanced Features
-*   **Shadow Count:** Use `shadowedhearts:shadow_n[1-6]` (e.g., `shadowedhearts:shadow_n2`) to specify the number of Shadow Pokémon to inject.
-*   **Level Policies:** Control the levels of injected/appended Pokémon:
-    *   `shadowedhearts:lvl_match`: Injected Pokémon match the level of the NPC's lead Pokémon.
-    *   `shadowedhearts:lvl_fixed_<number>`: Sets a specific level (e.g., `shadowedhearts:lvl_fixed_50`).
-    *   `shadowedhearts:lvl_plus_<number>`: Adds a level offset relative to the lead Pokémon (e.g., `shadowedhearts:lvl_plus_5`).
-*   **Species Pools:** `shadowedhearts:pool/<namespace>/<path>` (e.g., `shadowedhearts:pool/shadowedhearts/team_rocket_kanto`) allows you to specify a custom datapack-defined pool from which to pull Shadow species for Append or Replace modes.
-*   **Uniqueness:** `shadowedhearts:unique` ensures the injector does not add species that are already present in the NPC's party (useful for Append/Replace modes).
-*   **Convert Chance:** `shadowedhearts:convert_chance_<0-100>` adds a percentage-based gate to each potential conversion slot, making the injection chance-based per-Pokémon.
-*   **Evolution Enforcement:** `shadowedhearts:lvl_enforce_evo_min` ensures that randomly selected species from pools or clones meet their minimum evolution level requirements relative to their assigned level.
-*   **Presets:** `shadowedhearts:preset/<preset_id>` (e.g., `shadowedhearts:preset/rocket_grunt_standard`) applies a predefined set of aspects and tags defined in datapacks.
-*   **Deterministic RNG:** The injection logic uses a seed derived from the NPC's UUID and the specific Battle ID. This ensures that a specific encounter is consistent if reloaded, but varies between different NPCs and different battles.
+```text
+/sh shadowpool define mymap:field_team gligar level=28|2, sneasel level=29
+/sh npc set <UUID> enabled true
+/sh npc set <UUID> mode append
+/sh npc set <UUID> count 1
+/sh npc set <UUID> pool mymap:field_team
+/sh npc inspect <UUID>
+```
 
-#### 4. Catching "Snaggable" Pokémon
-One of the most important features of NPC Shadow Injection is that it removes the standard "uncatchable" flag from the injected Pokémon. 
-*   **Snag Machine:** Players equipped with a Snag Machine (or using Snag Balls) can "rescue" these Shadow Pokémon from the NPC during the battle.
-*   **Original Trainer:** Snagged Pokémon are marked with a mysterious `?????` original trainer to reflect their corrupted past.
+The `|2` gives Gligar twice Sneasel’s selection weight when both are eligible. An entry without a weight uses **1**. An entry without a level uses the trainer’s level setting. For a full six-member team, use `mode replace` to put a candidate in an existing non-Shadow slot. The `chance` setting applies only to `convert`.
 
-#### 5. Practical Usage (Commands)
-You can manage these tags on NPCs in-game using the built-in shadow commands:
-*   `/shadow npc tag add <targets> <tag>`: Adds an injection tag to the targeted NPC(s).
-*   `/shadow npc tag remove <targets> <tag>`: Removes an injection tag.
-*   Example: `/shadow npc tag add @e[type=cobblemon:npc,limit=1] shadowedhearts:shadow_party`
+## Apply a reusable trainer preset
+
+The bundled Team Rocket preset replaces up to one eligible team member using its own pool. To try it as written, choose a trainer whose **Behavior** and **Pool** still show **Inherited** in the editor.
+
+```text
+/sh npc preset list
+/sh npc preset show shadowedhearts:team_rocket
+/sh npc preset apply <UUID> shadowedhearts:team_rocket
+/sh npc inspect <UUID>
+```
+
+Applying a preset adds a reference. A value set directly on the NPC takes precedence for that field. For example, the trainer from the pool example keeps its explicit `append` mode and `mymap:field_team` pool until you return those fields to **Inherited**.
+
+## Ship a pool and preset in a datapack
+
+Place these two files inside an enabled datapack. They give you a reusable `mymap:field_scout` preset that adds one Pokémon from `mymap:scouts`.
+
+**Pool** · `data/mymap/shadow_pools/scouts.json`
+
+```json
+{
+  "entries": [
+    { "pokemon": "gligar level=28", "weight": 2 },
+    { "pokemon": "sneasel level=29", "weight": 1 }
+  ]
+}
+```
+
+**Preset** · `data/mymap/shadow_presets/field_scout.json`
+
+```json
+{
+  "aspects": [
+    "sh_shadow_party",
+    "sh_shadow_mode_append",
+    "sh_shadow_n1",
+    "sh_pool/mymap:scouts"
+  ]
+}
+```
+
+Run `/reload` and wait for it to finish. On a trainer with a free slot and inherited settings, apply the preset and validate it before starting a new battle.
+
+```text
+/sh shadowpool show mymap:scouts
+/sh npc preset show mymap:field_scout
+/sh npc preset apply <UUID> mymap:field_scout
+/sh npc validate <UUID>
+```
+
+If the game shows different values from your datapack, check for a definition with the same ID under `config/shadowedhearts/shadow_pools/<namespace>/` or `config/shadowedhearts/presets/<namespace>/`. The instance definition takes precedence. For rules that target an entire trainer type, see [Radical Cobblemon Trainers integration](https://github.com/JayemCeekay/Cobblemon-Shadowed-Hearts/wiki/Radical-Cobblemon-Trainers-Integration).
